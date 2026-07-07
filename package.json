@@ -1,0 +1,21 @@
+{
+  "name": "playwrightautomationtest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "test": "node --experimental-require-module ./node_modules/@cucumber/cucumber/bin/cucumber.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "*",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.3"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+  
+}
