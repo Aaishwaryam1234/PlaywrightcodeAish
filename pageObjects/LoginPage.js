@@ -14,7 +14,6 @@ class LoginPage{
     }
 
    async validatelogin(username,password){
-    console.log("dsfffff");
 await this.email.fill(username);
 await this.password.fill(password);
 await this.signIn.click();

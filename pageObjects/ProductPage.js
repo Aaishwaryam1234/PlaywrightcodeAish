@@ -1,3 +1,4 @@
+//productpage
 class ProductPage{
 
     constructor(page){
