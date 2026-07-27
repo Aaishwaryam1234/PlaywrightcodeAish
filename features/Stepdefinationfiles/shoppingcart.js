@@ -1,42 +1,31 @@
 const {Given,When,Then} = require ('@cucumber/cucumber')
 const {expect,chromium}= require('@playwright/test')
 const{POManager}=require('../../pageObjects/POManager')
+
 let poManager
+let productPgae
+let loginPage
+let cartDetailsPage;
+
 Given('User with valid {string} and {string}', async function (username, password) {
-  // Write code here that turns the phrase above into concrete actions
-  console.log("fsdsf");
    poManager=new POManager(this.page);
-console.log("login");
- const loginPage= poManager.getloginPage();
+   loginPage=poManager.getloginPage();
+   productPgae=poManager.getproductPgae();
 await loginPage.navigateto();
 await loginPage.validatelogin(username, password);
-
-
-//       await page.waitForLoadState('networkidle');
-//    await page.locator('.card-body b').first().waitFor();
-   
-//  await page.locator(".card-body").filter({hasText:"ZARA COAT 3"})
-//  .getByRole('button',{name:"Add To Cart"}).click();
-// await page.getByRole('listitem').getByRole('button',{name:"Cart"}).click()
-// await page.pause();
-// await expect(page.getByText("ZARA COAT 3")).toBeVisible();
-// await page.getByRole('button',{name:"Checkout"}).click();
-// await expect(page.getByText(username)).toBeVisible();
-//   return await context.close();
-// });
 });
 
-When('user select product {string} and  click on cart', async function (product) {
-  const productPgae=poManager.getproductPgae();
-  console.log("test");
+When('user select product {string} and {string} click on cart', async function (product1,product2) {
+  this.product1=product1;
+  this.product2=product2;
   await productPgae.verifydatapopulated();
-  await productPgae.addingproductToCart();
-  await expect(this.page.getByText("ZARA COAT 3")).toBeVisible();
-
-
+  await productPgae.addingproductToCart(product1,product2);
+  await expect(this.page.getByText(product1)).toBeVisible();
  });
 
-// Then('item added to cart', function () {
-//   // Write code here that turns the phrase above into concrete actions
-//   return 'pending';
-// });
+
+Then('user verify product in cart details page and click on checkout', async function(){
+  cartDetailsPage= poManager.getcartDetailsPage();
+  await cartDetailsPage.verifyProductDetails(this.product1, this.product2)
+});
+
