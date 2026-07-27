@@ -9,7 +9,7 @@ constructor(page){
 async verifyProductDetails(product1,product2){
 await expect(this.product.filter({hasText:product1})).toBeVisible();
 await expect(this.product.filter({hasText:product2})).toBeVisible();
-await this.page.locator('.subtotal').getByRole('button',{name:'Checkout'}).click();
+await  this.checkout.click();
 }
 }
 module.exports={CartDetails}
