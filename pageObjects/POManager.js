@@ -1,6 +1,7 @@
 const{LoginPage}=require('./LoginPage');
 const{ProductPage}=require('./ProductPage');
-const{CartDetails}=require('./CartDetails')
+const{CartDetails}=require('./CartDetails');
+const{paymentDetails}=require('./paymentDetailsPage')
 
 class POManager{
 
@@ -9,6 +10,7 @@ class POManager{
         this.loginPage=new LoginPage(this.page);
          this.productPgae=new ProductPage(this.page);
         this.cartDetails=new CartDetails(this.page)
+        this.paymentDetails=new paymentDetails(this.page)
 
     }
 
@@ -20,6 +22,9 @@ class POManager{
      }
      getcartDetailsPage(){
         return this.cartDetails;
+     }
+     getpaymentDetails(){
+return this.paymentDetails;
      }
 }
 module.exports={POManager}

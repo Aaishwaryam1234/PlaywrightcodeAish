@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "test": "node --experimental-require-module ./node_modules/@cucumber/cucumber/bin/cucumber.js"
-},
+    "test": "node --experimental-require-module ./node_modules/@cucumber/cucumber/bin/cucumber.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -15,7 +15,7 @@
     "@types/node": "^25.9.3"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
     "exceljs": "^4.4.0"
   }
-  
 }

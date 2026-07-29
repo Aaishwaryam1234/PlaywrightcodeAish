@@ -1,0 +1,14 @@
+{
+  "users": {
+    "validUser": {
+      "email": "aaishwaryam92@gmail.com",
+      "passwordEnvVar": "VALID_USER_PASSWORD"
+    }
+  },
+  "products": {
+    "default": {
+      "product1": "ZARA COAT 3",
+      "product2": "ADIDAS ORIGINAL"
+    }
+  }
+}
